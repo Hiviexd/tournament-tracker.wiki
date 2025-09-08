@@ -479,7 +479,7 @@ const tournaments = await api.getTournaments({ search: 'Suiji', status: 'badgeAp
 
 This example shows how to create a custom function in Google Sheets that checks mappool compliance using the API.
 
-> ![CAUTION]
+> [!CAUTION]
 > When using the Mappool Compliance API in your pooling sheet, it's highly recommended you invoke the API as little as possible to avoid rate limiting. Try to have the function run once somewhere rather than run it once per cell for example.
 
 #### Setup Instructions
