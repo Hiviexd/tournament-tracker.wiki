@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Tournament Tracker API provides programmatic access to various types of data and functionality. Access is controlled through API keys with scope-based permissions + your website-level permissions.
+The Tournament Tracker API provides programmatic access to various types of data and functionality. Access is controlled through API keys with scope-based permissions.
 
 > [!TIP]
 > If you only care about using the Mappool Compliance API in your pooling sheet, you can simply follow the [Google Sheets example](#google-sheets-example-for-mappool-compliance-purposes) below.
