@@ -24,7 +24,7 @@ Authorization: Bearer YOUR_API_KEY
 
 ## Creating an API Key
 
-1. Log in to [the website](https://tcomm.hivie.tn/) with your osu! account
+1. Log in to [the Tournament Tracker website](https://tcomm.hivie.tn/) with your osu! account
 
 ![](https://nats.are-la.me/4ZKGWQN.png)
 
