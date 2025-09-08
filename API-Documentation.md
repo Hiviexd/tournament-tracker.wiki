@@ -1,5 +1,3 @@
-# Tournament Tracker API Documentation
-
 > Last updated: 2025-09-08
 
 ## Overview
