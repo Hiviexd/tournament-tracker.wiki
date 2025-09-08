@@ -76,7 +76,7 @@ POST /api/beatmaps/check
 
 ```jsonc
 {
-  message: "Beatmaps checked successfully!",
+  "message": "Beatmaps checked successfully!",
   "allowed": [...], // IBeatmap[]
   "partial": [...], // IBeatmapWithNotes[]
   "disallowed": [...], // IBeatmap[]
