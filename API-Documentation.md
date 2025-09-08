@@ -24,11 +24,19 @@ Authorization: Bearer YOUR_API_KEY
 
 ## Creating an API Key
 
-- Log in to the website with your osu! account
-- Navigate to Settings → API Keys
-- Provide a descriptive name for your key
-- Select the required scopes (see [Scopes](#scopes) below)
-- Click "Generate API Key"
+1. Log in to [the website](https://tcomm.hivie.tn/) with your osu! account
+
+![](https://nats.are-la.me/4ZKGWQN.png)
+
+2. Navigate to Settings, you'll find the "API Keys" section
+
+![](https://nats.are-la.me/8ZDh4qr.gif)
+
+3. Provide a descriptive name for your key
+4. Select the required scopes (see [Scopes](#scopes) below)
+5. Click "Generate API Key"
+
+![](https://nats.are-la.me/7JxUg3i.png)
 
 > [!IMPORTANT]
 > The raw API key is only shown once after creation. Save it securely as it cannot be retrieved later.
