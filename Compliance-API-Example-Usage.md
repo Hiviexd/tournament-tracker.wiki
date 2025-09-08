@@ -6,7 +6,7 @@ This article serves as a straightforward guide on how to use the Mappool Complia
 ## Create an API key
 
 > [!WARNING]
-> You need to create an API through the Tournament Tracker website, not the osu! API; your osu! API v1 key will not work for this.
+> You need to create an API key through the Tournament Tracker website, not the osu! API; your osu! API v1 key will not work for this.
 
 1. Log in to [the Tournament Tracker website](https://tcomm.hivie.tn/) with your osu! account
 
