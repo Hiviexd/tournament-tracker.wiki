@@ -1,4 +1,4 @@
-> Last updated: 2025-09-08
+> Last updated: 2025-09-09
 
 ## Overview
 
@@ -74,11 +74,7 @@ POST /api/beatmaps/check
 
 **Request Body:**
 
-```jsonc
-{
-  "input": "list of beatmap IDs, and/or URLs. Separators like spaces, commas, and newlines are supported.",
-}
-```
+- `input`: list of beatmap (not beatmapset) IDs, and/or URLs. Separators like spaces, commas, and newlines are supported
 
 **Response:**
 
