@@ -54,11 +54,14 @@ Authorization: Bearer YOUR_API_KEY
 
 ## Rate Limits
 
-The API allows for 100 requests per minute, with 20 requests per 10 seconds (burst). Rate limit headers are included in responses:
+The API allows for **100 requests per 10 minutes**. Rate limit headers are included in responses:
 
-- `X-RateLimit-Limit`: Maximum requests allowed
-- `X-RateLimit-Remaining`: Requests remaining in current window
-- `X-RateLimit-Reset`: Time when the rate limit resets
+- `RateLimit-Limit`: Maximum requests allowed
+- `RateLimit-Remaining`: Requests remaining in current window
+- `RateLimit-Reset`: Time when the rate limit resets
+
+>[!NOTE]
+> If these rate limits are posing an issue to your use case, reach out to me on Discord (hivie) and we'll figure something out.
 
 ## Available Endpoints
 
