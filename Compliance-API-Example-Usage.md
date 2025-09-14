@@ -34,55 +34,86 @@ This article serves as a straightforward guide on how to use the Mappool Complia
 
 ```javascript
 // Configuration - Replace with your actual API key
-const API_KEY = 'YOUR_API_KEY_HERE';
-const BASE_URL = 'https://tcomm.hivie.tn';
+const API_KEY = "YOUR_API_KEY_HERE";
+const BASE_URL = "https://tcomm.hivie.tn";
 
 /**
- * Check beatmap compliance and return results in 4 cells
+ * Check beatmap compliance and return results as multiple rows.
  * Usage: =CHECK_COMPLIANCE(B2)
+ * Columns: Beatmap ID | Status | Notes
  * @param {string} input - Beatmap IDs, URLs, or mixed input from a cell
  */
 function CHECK_COMPLIANCE(input) {
-  if (!input || input.toString().trim() === '') {
-    return [['No input']];
-  }
-  
-  try {
-    const url = `${BASE_URL}/api/compliance/validate`;
-    
-    const options = {
-      'method': 'POST',
-      'headers': {
-        'Authorization': `Bearer ${API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      'payload': JSON.stringify({
-        'input': input.toString()
-      })
-    };
-    
-    const response = UrlFetchApp.fetch(url, options);
-    
-    if (response.getResponseCode() !== 200) {
-      return [[`Error: ${response.getResponseCode()}`]];
+    if (!input || input.toString().trim() === "") {
+        return [["No input"]];
     }
-    
-    const result = JSON.parse(response.getContentText());
 
-    // At this point, you can parse the results however you want.
-    // Refer to https://github.com/Hiviexd/tournament-tracker/wiki/API-Documentation#check-beatmap-compliance for more information on the data available in the results.
-    // In this example, we'll just return the results' beatmapset IDs in 4 columns.
-    
-    const approved = (result.allowed || []).map(beatmap => beatmap.beatmapset_id).join(', ');
-    const partial = (result.partial || []).map(beatmap => beatmap.beatmapset_id).join(', ');
-    const disallowed = (result.disallowed || []).map(beatmap => beatmap.beatmapset_id).join(', ');
-    const errors = (result.errors || []).join(', ');
-    
-    return [[approved, partial, disallowed, errors]];
-    
-  } catch (error) {
-    return [[`Error: ${error.message}`, '', '', '']];
-  }
+    try {
+        const url = `${BASE_URL}/api/compliance/validate`;
+
+        const options = {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${API_KEY}`,
+                "Content-Type": "application/json",
+            },
+            payload: JSON.stringify({
+                input: input.toString(),
+            }),
+        };
+
+        const response = UrlFetchApp.fetch(url, options);
+
+        if (response.getResponseCode() !== 200) {
+            return [[`Error: ${response.getResponseCode()}`]];
+        }
+
+        const result = JSON.parse(response.getContentText());
+
+        // At this point, you can parse the results however you want.
+
+        // Refer to for more information on the data available in the results, refer to the documentation:
+        // https://github.com/Hiviexd/tournament-tracker/wiki/API-Documentation#check-beatmap-compliance
+
+        // In this example, we'll create a table consisting of the beatmap IDs, their compliance status, and their notes.
+
+        let rows = [];
+
+        // Allowed
+        (result.allowed || []).forEach((beatmap) => {
+            beatmap.beatmapIds.forEach((id) => {
+                rows.push([id, "ALLOWED", ""]);
+            });
+        });
+
+        // POTENTIALLY_DISALLOWED
+        (result.partial || []).forEach((beatmap) => {
+            beatmap.beatmapIds.forEach((id) => {
+                rows.push([id, "POTENTIALLY_DISALLOWED", beatmap.notes || ""]);
+            });
+        });
+
+        // DISALLOWED
+        (result.disallowed || []).forEach((beatmap) => {
+            beatmap.beatmapIds.forEach((id) => {
+                rows.push([id, "DISALLOWED", beatmap.notes || ""]);
+            });
+        });
+
+        // ERRORS
+        (result.errors || []).forEach((id) => {
+            rows.push([id, "ERROR", ""]);
+        });
+
+        // If nothing matched
+        if (rows.length === 0) {
+            rows.push(["No results", "", ""]);
+        }
+
+        return rows;
+    } catch (error) {
+        return [[`Error: ${error.message}`, "", ""]];
+    }
 }
 ```
 
@@ -90,7 +121,7 @@ function CHECK_COMPLIANCE(input) {
 
 1. **Save the script** (Ctrl+S) and give it a name like "Mappool Compliance Checker"
 
-2. **Authorize the script** when prompted:
+2. **Authorize the script** if prompted:
    - Click "Review permissions"
    - Choose your Google account
    - Click "Advanced" → "Go to [Project Name] (unsafe)"
@@ -98,13 +129,14 @@ function CHECK_COMPLIANCE(input) {
 
 3. **Go back to your Google Sheet** and set up your data:
 
-| A | B | C | D | E |
-|---|---|---|---|---|
-| **Beatmap Input** | **Approved** | **Partial** | **Disallowed** | **Errors** |
-| 1234567,2345678,3456789 | `=CHECK_COMPLIANCE(A2)` | | | |
+| A | B | C | D |
+|---|---|---|---|
+| **Beatmap Input** | **Beatmap ID** | **Status** | **Notes** |
+| 1234567,2345678,3456789 | `=CHECK_COMPLIANCE(A2)` | | |
 
-> [!NOTE]
-> If you use the code above verbatim, the `CHECK_COMPLIANCE` function will automatically fill cells B2, C2, D2, and E2 with the approved, partial, disallowed, and error beatmap IDs respectively.
+4. Output should be something like this:
+
+<img width="780" height="541" alt="image" src="https://github.com/user-attachments/assets/8edd6cb3-82f6-4b19-9d5a-f203e8c35560" />
 
 > [!TIP]
 > Examples of supported input formats:
