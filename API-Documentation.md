@@ -45,7 +45,7 @@ Authorization: Bearer YOUR_API_KEY
 
 | Scope | Description | Access Level |
 |-------|-------------|--------------|
-| `beatmaps:read` | Access mappool compliance checking | Read |
+| `compliance:read` | Access mappool compliance checking | Read |
 | `tournaments:read` | Access tournament data and listings | Read |
 | `votings:read` | Access public voting data and results | Read |
 | `resources:read` | Access resource library | Read |
@@ -65,15 +65,15 @@ The API allows for **100 requests per 10 minutes**. Rate limit headers are inclu
 
 ## Available Endpoints
 
-### Beatmaps
+### Compliance
 
 #### Check Beatmap Compliance
 
 ```http
-POST /api/beatmaps/check
+POST /api/compliance/validate
 ```
 
-**Required Scope:** `beatmaps:read`
+**Required Scope:** `compliance:read`
 
 **Request Body:**
 
@@ -83,18 +83,17 @@ POST /api/beatmaps/check
 
 ```jsonc
 {
-  "message": "Beatmaps checked successfully!",
-  "allowed": [...], // IBeatmap[]
-  "partial": [...], // IBeatmapWithNotes[]
-  "disallowed": [...], // IBeatmap[]
+  "message": "Beatmaps validated successfully!",
+  "allowed": [...], // IValidationResult []
+  "partial": [...], // IValidationResult []
+  "disallowed": [...], // IValidationResult []
   "errors": [...], // string[] (beatmap IDs that were not found in the response)
 }
 ```
 
 *References:*
 
-- [IBeatmap](https://github.com/Hiviexd/tournament-tracker/blob/main/interfaces/OsuApi.ts#L77)
-- [IBeatmapWithNotes](https://github.com/Hiviexd/tournament-tracker/blob/main/interfaces/OsuApi.ts#L111)
+- [IValidationResult](https://github.com/Hiviexd/tournament-tracker/blob/1b4a27cabdd600fdf90d2c25493620bcebaabc22/interfaces/ComplianceApi.ts#L1)
 
 ### Tournaments
 
