@@ -84,9 +84,9 @@ POST /api/compliance/validate
 ```jsonc
 {
   "message": "Beatmaps validated successfully!",
-  "allowed": [...], // IValidationResult []
-  "partial": [...], // IValidationResult []
-  "disallowed": [...], // IValidationResult []
+  "allowed": [...], // IValidationResult[]
+  "partial": [...], // IValidationResult[]
+  "disallowed": [...], // IValidationResult[]
   "errors": [...], // string[] (beatmap IDs that were not found in the response)
 }
 ```
