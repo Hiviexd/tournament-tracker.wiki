@@ -1,4 +1,4 @@
-> Last updated: 2025-09-09
+> Last updated: 2025-09-14
 
 ## Overview
 
@@ -36,7 +36,7 @@ Authorization: Bearer YOUR_API_KEY
 4. Select the required scopes (see [Scopes](#scopes) below)
 5. Click "Generate API Key"
 
-![](https://nats.are-la.me/7JxUg3i.png)
+<img width="632" height="438" alt="image" src="https://github.com/user-attachments/assets/87f3f7eb-32d6-4e00-8707-f1914d7f0f82" />
 
 > [!IMPORTANT]
 > The raw API key is only shown once after creation. Save it securely as it cannot be retrieved later.
