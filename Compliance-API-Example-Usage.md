@@ -17,17 +17,17 @@ This article serves as a straightforward guide on how to use the Mappool Complia
 ![](https://nats.are-la.me/8ZDh4qr.gif)
 
 3. Provide a descriptive name for your key
-4. Select the `beatmaps:read` scope
+4. Select the `compliance:read` scope
 5. Click "Generate API Key"
 
-![](https://nats.are-la.me/7JxUg3i.png)
+<img width="632" height="438" alt="image" src="https://github.com/user-attachments/assets/87f3f7eb-32d6-4e00-8707-f1914d7f0f82" />
 
 > [!IMPORTANT]
 > The raw API key is only shown once after creation. Save it securely as it cannot be retrieved later.
 
 ## Set up the sheet
 
-1. **Make sure you have an API key** with the `beatmaps:read` scope from the instructions above.
+1. **Make sure you have an API key** with the `compliance:read` scope from the instructions above.
 2. **Open your desired spreadsheet**
 3. **Go to Extensions → Apps Script**
 4. **Replace the default code** with the following:
@@ -48,7 +48,7 @@ function CHECK_COMPLIANCE(input) {
   }
   
   try {
-    const url = `${BASE_URL}/api/beatmaps/check`;
+    const url = `${BASE_URL}/api/compliance/validate`;
     
     const options = {
       'method': 'POST',
@@ -70,11 +70,12 @@ function CHECK_COMPLIANCE(input) {
     const result = JSON.parse(response.getContentText());
 
     // At this point, you can parse the results however you want.
-    // In this example, we'll just return the results' beatmap IDs in 4 columns.
+    // Refer to https://github.com/Hiviexd/tournament-tracker/wiki/API-Documentation#check-beatmap-compliance for more information on the data available in the results.
+    // In this example, we'll just return the results' beatmapset IDs in 4 columns.
     
-    const approved = (result.allowed || []).map(beatmap => beatmap.id).join(', ');
-    const partial = (result.partial || []).map(beatmap => beatmap.id).join(', ');
-    const disallowed = (result.disallowed || []).map(beatmap => beatmap.id).join(', ');
+    const approved = (result.allowed || []).map(beatmap => beatmap.beatmapset_id).join(', ');
+    const partial = (result.partial || []).map(beatmap => beatmap.beatmapset_id).join(', ');
+    const disallowed = (result.disallowed || []).map(beatmap => beatmap.beatmapset_id).join(', ');
     const errors = (result.errors || []).join(', ');
     
     return [[approved, partial, disallowed, errors]];
