@@ -93,7 +93,7 @@ POST /api/compliance/validate
 
 *References:*
 
-- [IValidationResult](https://github.com/Hiviexd/tournament-tracker/blob/1b4a27cabdd600fdf90d2c25493620bcebaabc22/interfaces/ComplianceApi.ts#L1)
+- [IValidationResult](https://github.com/Hiviexd/tournament-tracker/blob/main/interfaces/ComplianceApi.ts)
 
 ### Tournaments
 
