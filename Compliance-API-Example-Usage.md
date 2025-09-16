@@ -72,7 +72,7 @@ function CHECK_COMPLIANCE(input) {
 
         // At this point, you can parse the results however you want.
 
-        // Refer to for more information on the data available in the results, refer to the documentation:
+        // For more information on the data available in the results, refer to the documentation:
         // https://github.com/Hiviexd/tournament-tracker/wiki/API-Documentation#check-beatmap-compliance
 
         // In this example, we'll create a table consisting of the beatmap IDs, their compliance status, and their notes.
